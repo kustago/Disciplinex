@@ -1,144 +1,387 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Disciplinex</title>
+<meta name="theme-color" content="#08050e">
+<title>Disciplinex | Za vas. Za budućnost.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root {
-  --bg: #080808;
-  --surface: #151515;
+  --bg: #08050e;
+  --surface: rgba(255,255,255,.045);
   --text: #ffffff;
-  --muted: #aaaaaa;
-  --accent: #8b5cf6;
-  --border: #292929;
+  --muted: #aaa1b8;
+  --accent: #a855f7;
+  --border: rgba(255,255,255,.12);
+  --glow: rgba(139,92,246,.22);
 }
+
 body.light {
-  --bg: #ffffff;
-  --surface: #f2f2f2;
-  --text: #111111;
-  --muted: #555555;
-  --accent: #7040d8;
-  --border: #dddddd;
+  --bg: #f8f5fc;
+  --surface: rgba(112,64,216,.07);
+  --text: #171020;
+  --muted: #665c70;
+  --accent: #8041d9;
+  --border: rgba(40,20,60,.14);
+  --glow: rgba(139,92,246,.12);
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
+
+* {
+  box-sizing: border-box;
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  transition: background .35s ease, color .35s ease;
+  padding: 0;
 }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Manrope', sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 75% 15%, var(--glow), transparent 45%),
+    linear-gradient(135deg, var(--bg), #12091e 55%, #211033);
+  background-attachment: fixed;
+  transition: background .5s ease, color .5s ease;
+  overflow-x: hidden;
+}
+
+body.light {
+  background:
+    radial-gradient(ellipse at 75% 15%, rgba(168,85,247,.13), transparent 45%),
+    linear-gradient(135deg, #ffffff, #f4edff 55%, #e9dcfa);
+}
+
 header {
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 100;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 7%;
-  background: var(--bg);
+  padding: 20px 8%;
+  background: rgba(8,5,14,.75);
+  backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
 }
-.logo { font-weight: 900; letter-spacing: 2px; }
-.controls { display: flex; gap: 10px; align-items: center; }
+
+body.light header {
+  background: rgba(248,245,252,.78);
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
 button, select {
-  padding: 10px 13px;
+  font-family: inherit;
+  padding: 10px 14px;
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 10px;
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
+  transition: .25s ease;
 }
+
+button:hover, select:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+select option {
+  background: #171020;
+  color: white;
+}
+
 .hero {
-  min-height: 85vh;
+  min-height: 88vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 60px 20px;
+  padding: 80px 20px;
+  position: relative;
 }
+
 .cross {
-  width: 105px;
-  height: 145px;
-  margin-bottom: 30px;
-  filter: drop-shadow(0 0 18px rgba(255,255,255,.2));
+  width: 90px;
+  height: 135px;
+  margin-bottom: 35px;
+  filter: drop-shadow(0 0 16px rgba(168,85,247,.35));
 }
-.cross line, .cross path {
-  stroke: #fff;
+
+.cross path {
   fill: none;
-  stroke-width: 7;
-  stroke-linecap: square;
+  stroke: var(--text);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation: drawCross 3s ease forwards;
 }
-h1 { font-size: clamp(42px, 8vw, 76px); margin: 10px 0; }
-.gradient {
-  background: linear-gradient(90deg, #a78bfa, #6d5dfc);
-  -webkit-background-clip: text;
-  color: transparent;
+
+@keyframes drawCross {
+  to { stroke-dashoffset: 0; }
 }
-p { color: var(--muted); line-height: 1.7; }
-.hero p { max-width: 550px; font-size: 18px; }
+
+.hero h1 {
+  font-size: clamp(38px, 8vw, 88px);
+  font-weight: 800;
+  letter-spacing: 5px;
+  line-height: 1.15;
+}
+
+.purple {
+  color: var(--accent);
+}
+
+.motto {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(18px, 4vw, 55px);
+  margin-top: 27px;
+  font-size: clamp(17px, 3vw, 27px);
+  font-weight: 200;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.hero-description {
+  max-width: 620px;
+  margin-top: 35px;
+  font-size: 16px;
+  line-height: 1.9;
+  font-weight: 300;
+  color: var(--muted);
+}
+
 .download {
   display: inline-block;
-  margin-top: 25px;
-  padding: 15px 25px;
+  margin-top: 32px;
+  padding: 14px 30px;
   border-radius: 12px;
-  background: var(--accent);
+  background: linear-gradient(110deg, #7c3aed, #a855f7);
   color: white;
   text-decoration: none;
-  font-weight: bold;
-  transition: transform .2s, opacity .2s;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: transform .3s, box-shadow .3s;
 }
-.download:hover { transform: translateY(-3px); opacity: .9; }
+
+.download:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 35px rgba(168,85,247,.3);
+}
+
 section {
-  padding: 85px 8%;
+  padding: 100px 8%;
   text-align: center;
 }
+
+.section-title {
+  font-size: clamp(28px, 5vw, 45px);
+  font-weight: 300;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.section-subtitle {
+  max-width: 600px;
+  margin: 0 auto;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
 .features {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-  max-width: 1050px;
-  margin: 35px auto 0;
+  gap: 22px;
+  max-width: 1100px;
+  margin: 55px auto 0;
 }
+
 .feature {
+  padding: 35px 25px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 28px;
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  transition: transform .35s, border-color .35s, background .35s;
 }
-.feature h3 { margin-top: 0; }
+
+.feature:hover {
+  transform: translateY(-8px);
+  border-color: var(--accent);
+}
+
+.feature h3 {
+  font-size: 19px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.feature p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+.feature-icon {
+  font-size: 27px;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.about {
+  max-width: 850px;
+  margin: auto;
+}
+
+.about p {
+  color: var(--muted);
+  line-height: 2;
+  font-weight: 300;
+  font-size: 16px;
+}
+
+.info {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+
+.info-item strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.info-item span {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(35px);
-  transition: opacity .8s ease, transform .8s ease;
+  transition: opacity .9s ease, transform .9s ease;
 }
+
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
+
 footer {
-  padding: 30px;
+  padding: 35px 20px;
   text-align: center;
-  color: var(--muted);
   border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-weight: 300;
 }
-@media (prefers-reduced-motion: reduce) {
+
+footer span {
+  color: var(--accent);
+}
+
+@media(max-width: 600px) {
+  header {
+    padding: 16px 5%;
+  }
+
+  .logo {
+    font-size: 15px;
+    letter-spacing: 2px;
+  }
+
+  .controls {
+    gap: 5px;
+  }
+
+  button, select {
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  .hero {
+    min-height: 82vh;
+  }
+
+  .hero h1 {
+    letter-spacing: 2px;
+  }
+
+  .motto {
+    gap: 14px;
+    letter-spacing: 1px;
+    font-size: 16px;
+  }
+
+  section {
+    padding: 75px 6%;
+  }
+
+  .info {
+    gap: 30px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: .01ms !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">DISCIPLINEX</div>
+  <div class="logo">DISCIPLINE<span>X</span></div>
+
   <div class="controls">
     <select id="language" aria-label="Language">
-      <option value="en">English</option>
       <option value="sr">Srpski</option>
+      <option value="en">English</option>
       <option value="sr-cy">Српски ћирилица</option>
       <option value="hr">Hrvatski</option>
       <option value="mk">Македонски</option>
@@ -148,16 +391,314 @@ footer {
       <option value="es">Español</option>
       <option value="ru">Русский</option>
     </select>
-    <button id="themeButton" aria-label="Toggle theme">☀ / ☾</button>
+
+    <button id="themeButton" aria-label="Promeni temu">☀ / ☾</button>
   </div>
 </header>
 
 <main>
+
   <div class="hero">
-    <svg class="cross" viewBox="0 0 100 150" aria-label="Orthodox Christian cross">
+    <svg class="cross" viewBox="0 0 100 150" aria-label="Pravoslavni krst">
       <path d="M50 8 V142 M22 42 H78 M31 66 H69 M30 112 L70 92"/>
     </svg>
-    <h1>DISCIPLINE<span class="gradient">X</span></h1>
-    <p data-i18n="tagline">Your discipline. Your future.</p>
-    <a class="download" data-i18n="download"
-       href
+
+    <h1>DISCIPLINE<span class="purple">X</span></h1>
+
+    <div class="motto">
+      <span data-i18n="motto1">Za vas.</span>
+      <span data-i18n="motto2">Za budućnost.</span>
+    </div>
+
+    <p class="hero-description" data-i18n="description">
+      Disciplinex je aplikacija koja pruža organizaciju vašeg vremena,
+      vaših zadataka i rutina, a najbolje od svega, pomaže vam da
+      organizujete svoju budućnost.
+    </p>
+
+    <a class="download" href="#about" data-i18n="learnMore">
+      Saznajte više
+    </a>
+  </div>
+
+  <section id="features" class="reveal">
+    <h2 class="section-title" data-i18n="featuresTitle">Vaša organizacija.</h2>
+    <p class="section-subtitle" data-i18n="featuresSubtitle">
+      Sve što vam je potrebno da izgradite bolje navike i organizujete svoj dan.
+    </p>
+
+    <div class="features">
+
+      <div class="feature">
+        <div class="feature-icon">◷</div>
+        <h3 data-i18n="feature1Title">Vreme</h3>
+        <p data-i18n="feature1Text">
+          Organizujte svoje vreme i napravite prostor za ono što je važno.
+        </p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">✓</div>
+        <h3 data-i18n="feature2Title">Zadaci</h3>
+        <p data-i18n="feature2Text">
+          Pratite svoje obaveze i ostvarujte male svakodnevne pobede.
+        </p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">∞</div>
+        <h3 data-i18n="feature3Title">Rutine</h3>
+        <p data-i18n="feature3Text">
+          Gradite navike koje vam pomažu da napredujete svakog dana.
+        </p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">✧</div>
+        <h3 data-i18n="feature4Title">Budućnost</h3>
+        <p data-i18n="feature4Text">
+          Svaki dan je nova prilika da napravite korak ka svojim ciljevima.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="about" class="reveal">
+    <div class="about">
+      <h2 class="section-title" data-i18n="aboutTitle">O Disciplinex-u</h2>
+
+      <p data-i18n="aboutText">
+        Disciplinex je napravljen sa jednom idejom:
+        da organizacija vremena, zadataka i rutina bude jednostavna.
+        Vaša budućnost počinje malim koracima koje napravite danas.
+      </p>
+
+      <div class="info">
+        <div class="info-item">
+          <strong>23.12.2026.</strong>
+          <span data-i18n="created">DATUM NASTANKA</span>
+        </div>
+
+        <div class="info-item">
+          <strong data-i18n="free">Besplatno</strong>
+          <span data-i18n="price">CENA APLIKACIJE</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 <span>DISCIPLINEX</span> · <span data-i18n="footer">Za vas. Za budućnost.</span></p>
+</footer>
+
+<script>
+const translations = {
+  sr: {
+    motto1:"Za vas.", motto2:"Za budućnost.",
+    description:"Disciplinex je aplikacija koja pruža organizaciju vašeg vremena, vaših zadataka i rutina, a najbolje od svega, pomaže vam da organizujete svoju budućnost.",
+    learnMore:"Saznajte više",
+    featuresTitle:"Vaša organizacija.",
+    featuresSubtitle:"Sve što vam je potrebno da izgradite bolje navike i organizujete svoj dan.",
+    feature1Title:"Vreme", feature1Text:"Organizujte svoje vreme i napravite prostor za ono što je važno.",
+    feature2Title:"Zadaci", feature2Text:"Pratite svoje obaveze i ostvarujte male svakodnevne pobede.",
+    feature3Title:"Rutine", feature3Text:"Gradite navike koje vam pomažu da napredujete svakog dana.",
+    feature4Title:"Budućnost", feature4Text:"Svaki dan je nova prilika da napravite korak ka svojim ciljevima.",
+    aboutTitle:"O Disciplinex-u",
+    aboutText:"Disciplinex je napravljen sa jednom idejom: da organizacija vremena, zadataka i rutina bude jednostavna. Vaša budućnost počinje malim koracima koje napravite danas.",
+    created:"DATUM NASTANKA", free:"Besplatno", price:"CENA APLIKACIJE",
+    footer:"Za vas. Za budućnost."
+  },
+  en: {
+    motto1:"For you.", motto2:"For the future.",
+    description:"Disciplinex is an app that helps you organize your time, tasks and routines. Best of all, it helps you organize your future.",
+    learnMore:"Learn more",
+    featuresTitle:"Your organization.",
+    featuresSubtitle:"Everything you need to build better habits and organize your day.",
+    feature1Title:"Time", feature1Text:"Organize your time and make room for what matters.",
+    feature2Title:"Tasks", feature2Text:"Track your responsibilities and achieve small daily victories.",
+    feature3Title:"Routines", feature3Text:"Build habits that help you improve every day.",
+    feature4Title:"Future", feature4Text:"Every day is a new opportunity to take a step toward your goals.",
+    aboutTitle:"About Disciplinex",
+    aboutText:"Disciplinex was created with one idea: making the organization of time, tasks and routines simple. Your future begins with the small steps you take today.",
+    created:"CREATION DATE", free:"Free", price:"APP PRICE",
+    footer:"For you. For the future."
+  },
+  "sr-cy": {
+    motto1:"За вас.", motto2:"За будућност.",
+    description:"Disciplinex је апликација која пружа организацију вашег времена, ваших задатака и рутина, а најбоље од свега, помаже вам да организујете своју будућност.",
+    learnMore:"Сазнајте више",
+    featuresTitle:"Ваша организација.",
+    featuresSubtitle:"Све што вам је потребно да изградите боље навике и организујете свој дан.",
+    feature1Title:"Време", feature1Text:"Организујте своје време и направите простор за оно што је важно.",
+    feature2Title:"Задаци", feature2Text:"Пратите своје обавезе и остварујте мале свакодневне победе.",
+    feature3Title:"Рутине", feature3Text:"Градите навике које вам помажу да напредујете сваког дана.",
+    feature4Title:"Будућност", feature4Text:"Сваки дан је нова прилика да направите корак ка својим циљевима.",
+    aboutTitle:"О Disciplinex-у",
+    aboutText:"Disciplinex је направљен са једном идејом: да организација времена, задатака и рутина буде једноставна. Ваша будућност почиње малим корацима које направите данас.",
+    created:"ДАТУМ НАСТАНКА", free:"Бесплатно", price:"ЦЕНА АПЛИКАЦИЈЕ",
+    footer:"За вас. За будућност."
+  },
+  hr: {
+    motto1:"Za vas.", motto2:"Za budućnost.",
+    description:"Disciplinex je aplikacija koja vam pomaže organizirati vrijeme, zadatke i rutine. Najbolje od svega, pomaže vam organizirati vašu budućnost.",
+    learnMore:"Saznajte više",
+    featuresTitle:"Vaša organizacija.",
+    featuresSubtitle:"Sve što vam je potrebno za bolje navike i organizaciju dana.",
+    feature1Title:"Vrijeme", feature1Text:"Organizirajte svoje vrijeme i napravite prostor za ono što je važno.",
+    feature2Title:"Zadaci", feature2Text:"Pratite svoje obveze i ostvarujte male svakodnevne pobjede.",
+    feature3Title:"Rutine", feature3Text:"Gradite navike koje vam pomažu napredovati svaki dan.",
+    feature4Title:"Budućnost", feature4Text:"Svaki dan je nova prilika za korak prema vašim ciljevima.",
+    aboutTitle:"O Disciplinexu",
+    aboutText:"Disciplinex je napravljen s jednom idejom: organizacija vremena, zadataka i rutina treba biti jednostavna.",
+    created:"DATUM NASTANKA", free:"Besplatno", price:"CIJENA APLIKACIJE",
+    footer:"Za vas. Za budućnost."
+  },
+  mk: {
+    motto1:"За вас.", motto2:"За иднината.",
+    description:"Disciplinex е апликација која ви помага да го организирате времето, задачите и рутините. Најдобро од сè, ви помага да ја организирате вашата иднина.",
+    learnMore:"Дознајте повеќе",
+    featuresTitle:"Вашата организација.",
+    featuresSubtitle:"Сè што ви е потребно за подобри навики и организиран ден.",
+    feature1Title:"Време", feature1Text:"Организирајте го времето и направете простор за важните работи.",
+    feature2Title:"Задачи", feature2Text:"Следете ги обврските и постигнувајте мали секојдневни победи.",
+    feature3Title:"Рутини", feature3Text:"Градете навики кои ви помагаат да напредувате секој ден.",
+    feature4Title:"Иднина", feature4Text:"Секој ден е нова можност да се приближите до вашите цели.",
+    aboutTitle:"За Disciplinex",
+    aboutText:"Disciplinex е создаден со една идеја: организирањето на времето, задачите и рутините да биде едноставно.",
+    created:"ДАТУМ НА СОЗДАВАЊЕ", free:"Бесплатно", price:"ЦЕНА НА АПЛИКАЦИЈАТА",
+    footer:"За вас. За иднината."
+  },
+  el: {
+    motto1:"Για εσάς.", motto2:"Για το μέλλον.",
+    description:"Το Disciplinex είναι μια εφαρμογή που σας βοηθά να οργανώνετε τον χρόνο, τις εργασίες και τις καθημερινές σας συνήθειες.",
+    learnMore:"Μάθετε περισσότερα",
+    featuresTitle:"Η οργάνωσή σας.",
+    featuresSubtitle:"Όλα όσα χρειάζεστε για καλύτερες συνήθειες και μια οργανωμένη ημέρα.",
+    feature1Title:"Χρόνος", feature1Text:"Οργανώστε τον χρόνο σας και δώστε χώρο σε όσα έχουν σημασία.",
+    feature2Title:"Εργασίες", feature2Text:"Παρακολουθήστε τις υποχρεώσεις σας.",
+    feature3Title:"Συνήθειες", feature3Text:"Δημιουργήστε συνήθειες που σας βοηθούν να προοδεύετε.",
+    feature4Title:"Μέλλον", feature4Text:"Κάθε μέρα είναι μια νέα ευκαιρία για τους στόχους σας.",
+    aboutTitle:"Σχετικά με το Disciplinex",
+    aboutText:"Το Disciplinex δημιουργήθηκε με μία ιδέα: η οργάνωση του χρόνου, των εργασιών και των συνηθειών να είναι απλή.",
+    created:"ΗΜΕΡΟΜΗΝΙΑ ΔΗΜΙΟΥΡΓΙΑΣ", free:"Δωρεάν", price:"ΤΙΜΗ ΕΦΑΡΜΟΓΗΣ",
+    footer:"Για εσάς. Για το μέλλον."
+  },
+  it: {
+    motto1:"Per voi.", motto2:"Per il futuro.",
+    description:"Disciplinex è un'app che ti aiuta a organizzare il tempo, le attività e le routine. Soprattutto, ti aiuta a organizzare il tuo futuro.",
+    learnMore:"Scopri di più",
+    featuresTitle:"La tua organizzazione.",
+    featuresSubtitle:"Tutto ciò che serve per creare abitudini migliori e organizzare la giornata.",
+    feature1Title:"Tempo", feature1Text:"Organizza il tuo tempo e lascia spazio a ciò che conta.",
+    feature2Title:"Attività", feature2Text:"Segui i tuoi impegni e raggiungi piccoli obiettivi quotidiani.",
+    feature3Title:"Routine", feature3Text:"Crea abitudini che ti aiutano a migliorare ogni giorno.",
+    feature4Title:"Futuro", feature4Text:"Ogni giorno è una nuova opportunità per avvicinarti ai tuoi obiettivi.",
+    aboutTitle:"Informazioni su Disciplinex",
+    aboutText:"Disciplinex nasce con un'idea: rendere semplice l'organizzazione del tempo, delle attività e delle routine.",
+    created:"DATA DI CREAZIONE", free:"Gratuita", price:"PREZZO DELL'APP",
+    footer:"Per voi. Per il futuro."
+  },
+  fr: {
+    motto1:"Pour vous.", motto2:"Pour l'avenir.",
+    description:"Disciplinex est une application qui vous aide à organiser votre temps, vos tâches et vos routines. Elle vous aide surtout à organiser votre avenir.",
+    learnMore:"En savoir plus",
+    featuresTitle:"Votre organisation.",
+    featuresSubtitle:"Tout ce dont vous avez besoin pour créer de meilleures habitudes.",
+    feature1Title:"Temps", feature1Text:"Organisez votre temps et faites de la place pour l'essentiel.",
+    feature2Title:"Tâches", feature2Text:"Suivez vos tâches et atteignez de petits objectifs quotidiens.",
+    feature3Title:"Routines", feature3Text:"Créez des habitudes qui vous aident à progresser.",
+    feature4Title:"Avenir", feature4Text:"Chaque jour est une nouvelle occasion d'avancer vers vos objectifs.",
+    aboutTitle:"À propos de Disciplinex",
+    aboutText:"Disciplinex a été créé avec une idée : rendre simple l'organisation du temps, des tâches et des routines.",
+    created:"DATE DE CRÉATION", free:"Gratuit", price:"PRIX DE L'APPLICATION",
+    footer:"Pour vous. Pour l'avenir."
+  },
+  es: {
+    motto1:"Para ustedes.", motto2:"Para el futuro.",
+    description:"Disciplinex es una aplicación que te ayuda a organizar tu tiempo, tareas y rutinas. Sobre todo, te ayuda a organizar tu futuro.",
+    learnMore:"Más información",
+    featuresTitle:"Tu organización.",
+    featuresSubtitle:"Todo lo que necesitas para crear mejores hábitos y organizar tu día.",
+    feature1Title:"Tiempo", feature1Text:"Organiza tu tiempo y deja espacio para lo importante.",
+    feature2Title:"Tareas", feature2Text:"Sigue tus responsabilidades y logra pequeñas victorias diarias.",
+    feature3Title:"Rutinas", feature3Text:"Crea hábitos que te ayuden a mejorar cada día.",
+    feature4Title:"Futuro", feature4Text:"Cada día es una nueva oportunidad para acercarte a tus objetivos.",
+    aboutTitle:"Sobre Disciplinex",
+    aboutText:"Disciplinex fue creado con una idea: hacer sencilla la organización del tiempo, las tareas y las rutinas.",
+    created:"FECHA DE CREACIÓN", free:"Gratis", price:"PRECIO DE LA APLICACIÓN",
+    footer:"Para ustedes. Para el futuro."
+  },
+  ru: {
+    motto1:"Для вас.", motto2:"Для будущего.",
+    description:"Disciplinex — приложение, которое помогает организовать ваше время, задачи и привычки. А главное, оно помогает организовать ваше будущее.",
+    learnMore:"Подробнее",
+    featuresTitle:"Ваша организация.",
+    featuresSubtitle:"Всё необходимое для полезных привычек и организованного дня.",
+    feature1Title:"Время", feature1Text:"Организуйте своё время и освободите место для важного.",
+    feature2Title:"Задачи", feature2Text:"Следите за своими делами и достигайте небольших ежедневных целей.",
+    feature3Title:"Привычки", feature3Text:"Создавайте привычки, которые помогают вам развиваться.",
+    feature4Title:"Будущее", feature4Text:"Каждый день — новая возможность приблизиться к своим целям.",
+    aboutTitle:"О Disciplinex",
+    aboutText:"Disciplinex создан с одной идеей: сделать организацию времени, задач и привычек простой.",
+    created:"ДАТА СОЗДАНИЯ", free:"Бесплатно", price:"ЦЕНА ПРИЛОЖЕНИЯ",
+    footer:"Для вас. Для будущего."
+  }
+};
+
+const languageSelect = document.getElementById("language");
+
+function setLanguage(lang) {
+  const words = translations[lang] || translations.sr;
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+    if (words[key]) element.textContent = words[key];
+  });
+
+  document.documentElement.lang = lang;
+  localStorage.setItem("disciplinex-language", lang);
+}
+
+languageSelect.addEventListener("change", event => {
+  setLanguage(event.target.value);
+});
+
+const savedLanguage = localStorage.getItem("disciplinex-language") || "sr";
+languageSelect.value = savedLanguage;
+setLanguage(savedLanguage);
+
+const themeButton = document.getElementById("themeButton");
+
+function setTheme(theme) {
+  document.body.classList.toggle("light", theme === "light");
+  localStorage.setItem("disciplinex-theme", theme);
+}
+
+themeButton.addEventListener("click", () => {
+  const nextTheme = document.body.classList.contains("light") ? "dark" : "light";
+  setTheme(nextTheme);
+});
+
+setTheme(localStorage.getItem("disciplinex-theme") || "dark");
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+</script>
+
+</body>
+</html>
+
+
