@@ -1,2 +1,2 @@
 # Disciplinex
-Multilignual Android Routine and Task Tracker, Disciplinex. (WARNING ONLY FOR ANDROIDS, version-v4.0, DEBUG APK TESTING VERSION)
+Multilignual Android Routine and Task Tracker, Disciplinex. (WARNING ONLY FOR ANDROIDS, version-v4.0, DEBUG APK TESTING VERSION) HOW TO INSTALL READ!!!: Connect your Android device with your usb type c cable. Find your device, go to storage and search for a "Download" folder. Copy it and paste it there. Unplug it( optional ) and go to Files and Download. Install, Install anyway and open. No login needed.
