@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disciplinex</title>
+<style>
+:root {
+  --bg: #080808;
+  --surface: #151515;
+  --text: #ffffff;
+  --muted: #aaaaaa;
+  --accent: #8b5cf6;
+  --border: #292929;
+}
+body.light {
+  --bg: #ffffff;
+  --surface: #f2f2f2;
+  --text: #111111;
+  --muted: #555555;
+  --accent: #7040d8;
+  --border: #dddddd;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  transition: background .35s ease, color .35s ease;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 7%;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.logo { font-weight: 900; letter-spacing: 2px; }
+.controls { display: flex; gap: 10px; align-items: center; }
+button, select {
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 20px;
+}
+.cross {
+  width: 105px;
+  height: 145px;
+  margin-bottom: 30px;
+  filter: drop-shadow(0 0 18px rgba(255,255,255,.2));
+}
+.cross line, .cross path {
+  stroke: #fff;
+  fill: none;
+  stroke-width: 7;
+  stroke-linecap: square;
+}
+h1 { font-size: clamp(42px, 8vw, 76px); margin: 10px 0; }
+.gradient {
+  background: linear-gradient(90deg, #a78bfa, #6d5dfc);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+p { color: var(--muted); line-height: 1.7; }
+.hero p { max-width: 550px; font-size: 18px; }
+.download {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 15px 25px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: transform .2s, opacity .2s;
+}
+.download:hover { transform: translateY(-3px); opacity: .9; }
+section {
+  padding: 85px 8%;
+  text-align: center;
+}
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 1050px;
+  margin: 35px auto 0;
+}
+.feature {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+}
+.feature h3 { margin-top: 0; }
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+footer {
+  padding: 30px;
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">DISCIPLINEX</div>
+  <div class="controls">
+    <select id="language" aria-label="Language">
+      <option value="en">English</option>
+      <option value="sr">Srpski</option>
+      <option value="sr-cy">Српски ћирилица</option>
+      <option value="hr">Hrvatski</option>
+      <option value="mk">Македонски</option>
+      <option value="el">Ελληνικά</option>
+      <option value="it">Italiano</option>
+      <option value="fr">Français</option>
+      <option value="es">Español</option>
+      <option value="ru">Русский</option>
+    </select>
+    <button id="themeButton" aria-label="Toggle theme">☀ / ☾</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <svg class="cross" viewBox="0 0 100 150" aria-label="Orthodox Christian cross">
+      <path d="M50 8 V142 M22 42 H78 M31 66 H69 M30 112 L70 92"/>
+    </svg>
+    <h1>DISCIPLINE<span class="gradient">X</span></h1>
+    <p data-i18n="tagline">Your discipline. Your future.</p>
+    <a class="download" data-i18n="download"
+       href
